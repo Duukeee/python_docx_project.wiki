@@ -20,3 +20,12 @@ for s in styles:
         document.add_paragraph("\n")
 
 document.save('demo2.docx')
+
+document = Document(file_path)
+
+hash_context = {"设备配置：":equipment, "配置信息：":config, "测试步骤: ":test_step}
+
+paragraphs = list(document.paragraphs)
+for idx, paragraph in enumerate(paragraphs):
+    if paragraph.text in hash_context:
+        insert_paragraph_after(paragraphs, idx, hash_context[paragraph.text])
