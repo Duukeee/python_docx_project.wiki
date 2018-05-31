@@ -5,3 +5,18 @@ def insert_paragraph_after(paragraphs, idx, text=None):
         return document.add_paragraph(text)
     next_paragraph = paragraphs[next_paragraph_idx]
     return next_paragraph.insert_paragraph_before(text)
+
+from docx.enum.style import WD_STYLE_TYPE
+from docx import *
+
+document = Document()
+styles = document.styles
+
+#生成所有表样式
+for s in styles:
+    if s.type == WD_STYLE_TYPE.TABLE:
+        document.add_paragraph("Table style is :  "+ s.name)
+        document.add_table(3,3, style = s)
+        document.add_paragraph("\n")
+
+document.save('demo2.docx')
